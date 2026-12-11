@@ -1,0 +1,1 @@
+CREATE INDEX idx_archive_date ON tbl_order_archive (order_date);
