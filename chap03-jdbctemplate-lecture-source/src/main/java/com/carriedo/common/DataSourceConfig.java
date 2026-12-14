@@ -1,4 +1,4 @@
-package com.ohgiraffers.common;
+package com.carriedo.common;
 
 import java.io.IOException;
 import java.io.InputStream;
