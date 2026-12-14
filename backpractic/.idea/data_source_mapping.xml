@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/sql/bankdb_archive.sql" value="40a28913-af4a-49bf-87a9-056e5dc87f51" />
+    <file url="file://$PROJECT_DIR$/sql/lesson01.sql" value="40a28913-af4a-49bf-87a9-056e5dc87f51" />
+    <file url="file://$PROJECT_DIR$/sql/lesson02_index.sql" value="40a28913-af4a-49bf-87a9-056e5dc87f51" />
+  </component>
+</project>
