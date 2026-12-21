@@ -7,9 +7,17 @@ for (const grade of grades) {
 
     // TODO: 등급에 맞는 할인율을 rate에 넣는다.
     //       VIP 0.2, GOLD 0.1, SILVER 0.05, 그 밖의 등급은 0
-
+    if (grade === 'VIP') {
+        rate = 0.2;
+    } else if (grade === 'GOLD') {
+        rate = 0.1;
+    } else if (grade === 'SILVER') {
+        rate = 0.05;
+    }
 
     // TODO: 할인된 가격을 구하고 기대 출력처럼 한 줄을 출력한다.
     //       할인율이 0이면 괄호 안에 「할인 없음」을 쓴다.
+    const discountedPrice = price - (price * rate);
+    console.log(`${grade} 등급 할인 가격: ${discountedPrice}`);
 
 }
