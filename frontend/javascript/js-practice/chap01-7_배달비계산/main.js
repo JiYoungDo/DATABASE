@@ -8,11 +8,12 @@ const isMember = true;
 const distance = 4;
 
 // TODO 1: 배달비가 무료인지를 논리 연산자로 판단해 isFree 상수에 담는다.
+const isFree = amount >= 20000 || (isMember && amount >= 15000);
 
 
 // TODO 2: isFree와 distance로 배달비를 구해 deliveryFee 상수에 담는다. 삼항 연산자를 쓴다.
-
-
+const deliveryFee= isFree?0:distance<=3?2000:3000;
+    
 console.log(`주문 금액: ${amount}원, 회원: ${isMember}, 거리: ${distance}km`);
 console.log(`배달비: ${deliveryFee}원`);
 console.log(`결제 금액: ${amount + deliveryFee}원`);

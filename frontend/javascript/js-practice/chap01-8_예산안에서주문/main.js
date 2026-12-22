@@ -6,6 +6,10 @@ let cups = 0;
 
 // TODO: while 문으로 예산이 가격 이상인 동안 한 잔씩 주문한다.
 //       주문할 때마다 「1잔째 주문, 남은 예산 15500원」 모양으로 출력한다.
-
+while(budget >=price){
+    cups++;
+    budget -= price;
+    console.log(`${cups}잔째 주문, 남은 예산 ${budget}원`);
+}
 
 console.log(`모두 ${cups}잔, 남은 예산 ${budget}원`);
