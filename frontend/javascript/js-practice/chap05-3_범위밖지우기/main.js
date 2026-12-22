@@ -3,6 +3,15 @@
 //  - a 이상 b 이하가 아닌 값을 arr 에서 지운다. (새 배열을 만들지 않고 원본 배열을 바꾼다)
 //  - 아무 값도 돌려주지 않는다.
 
+function filterRange(arr, a, b){
+    for(let i=arr.length-1; i>=0; i--){
+        const value = arr[i];
+        if(value < a || value > b){
+            arr.splice(i, 1);
+        }
+    }
+}
+
 
 // 아래 코드는 고치지 않는다.
 const arr = [5, 3, 8, 1, 10, 4];
