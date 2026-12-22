@@ -21,7 +21,31 @@ const menus = [
 //  4. 20000원 이상 메뉴가 있다: true 또는 false   (주문 가능 메뉴 중)
 //  5. 모든 메뉴가 2000원 이상이다: true 또는 false   (전체 메뉴 중)
 //  6. 첫 품절 메뉴: 이름
+const orderable = menus.filter(menu => menu.orderableStatus === 'Y');
 
+// 1. 주문 가능 메뉴 개수
+console.log(`주문 가능 메뉴: ${orderable.length}개`);
+
+// 2. 가장 싼 메뉴 3개
+const cheapest = orderable
+    .sort((a, b) => a.menuPrice - b.menuPrice)
+    .slice(0, 3)
+    .map(menu => menu.menuName)
+    .join(', ');
+console.log(`가장 싼 메뉴 3개: ${cheapest}`);
+
+// 3. 평균 가격
+const total = orderable.reduce((sum, menu) => sum + menu.menuPrice, 0);
+console.log(`주문 가능 메뉴 평균 가격: ${total / orderable.length}원`);
+
+// 4. 20000원 이상 메뉴가 하나라도 있는지
+console.log(`20000원 이상 메뉴가 있다: ${orderable.some(menu => menu.menuPrice >= 20000)}`);
+
+// 5. 모든 메뉴가 2000원 이상인지
+console.log(`모든 메뉴가 2000원 이상이다: ${menus.every(menu => menu.menuPrice >= 2000)}`);
+
+// 6. 첫 품절 메뉴
+console.log(`첫 품절 메뉴: ${menus.find(menu => menu.orderableStatus === 'N').menuName}`);
 
 // 아래 줄은 고치지 않는다. 원본 menus 의 순서가 바뀌면 안 된다.
 console.log(`원본 첫 메뉴: ${menus[0].menuName}`);
