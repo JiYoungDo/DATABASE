@@ -2,14 +2,39 @@
 const cart = {
     // 담은 메뉴. 키는 메뉴 이름, 값은 { price: 가격, quantity: 수량 } 객체이다.
     items: {},
-
     // TODO: add(name, price) — 메뉴를 담는다. 이미 담긴 메뉴면 수량만 1 늘린다.
-
+    add(nmame, price) {
+        if (this.items[name]) {
+            this.items[name].quantity++;
+        } else {
+            this.items[name] = { price: price, quantity: 1 };
+        }
+    },
     // TODO: remove(name) — 메뉴를 뺀다. 담기지 않은 메뉴면 「장바구니에 없다: 메뉴 이름」을 출력한다.
-
+    remove(name) {
+        if (this.items[name]) {
+            delete this.items[name];
+        } else {
+            console.log(`장바구니에 없다: ${name}`);
+        }
+    },
     // TODO: getTotal() — 담은 메뉴의 (가격 x 수량)을 모두 더해 돌려준다.
-
+    getTotal() {
+        let total = 0;
+        for (const menu in this.items) {
+            const { price, quantity } = this.items[menu];
+            total += price * quantity;
+        }
+        return total;
+    },
     // TODO: print() — 메뉴마다 「- 이름 가격원 x 수량」을 출력하고, 마지막에 「합계: 금액원」을 출력한다.
+    print() {
+        for (const menu in this.items) {
+            const { price, quantity } = this.items[menu];
+            console.log(`- ${menu} ${price}원 x ${quantity}`);
+        }
+        console.log(`합계: ${this.getTotal()}원`);
+    }       
 };
 
 // 아래 코드는 고치지 않는다.
