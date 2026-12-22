@@ -6,6 +6,20 @@ const str = '사과,바나나,당근,김밥,치즈,떡볶이,햄버거,환타,�
 //  - 있으면 「단어: 인덱스 N (N+1번째 단어)」를 돌려준다.
 //  - 없으면 「단어: 목록에 없습니다.」를 돌려준다.
 //  - str 이나 word 를 넘기지 않으면 「결과를 확인할 수 없습니다.」를 돌려준다.
+function findWord(str, word) {
+    if (!str || !word) {
+        return '결과를 확인할 수 없습니다.';
+    }
+
+    const words = str.split(',');
+    const index = words.indexOf(word);
+
+    if (index !== -1) {
+        return `${word}: 인덱스 ${index} (${index + 1}번째 단어)`;
+    } else {
+        return `${word}: 목록에 없습니다.`;
+    }
+}
 
 
 // 아래 코드는 고치지 않는다.
