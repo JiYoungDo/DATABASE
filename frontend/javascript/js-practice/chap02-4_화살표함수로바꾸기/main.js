@@ -14,7 +14,9 @@ function isExpensive(price) {
 
 // TODO: 세 함수와 같은 일을 하는 화살표 함수 addShotArrow, getLabelArrow, isExpensiveArrow를 만든다.
 //       중괄호와 return 없이 한 줄로 쓴다.
-
+const addShotArrow = (price) => price + 500;
+const getLabelArrow = (name, price) => `${name} (${price}원)`;
+const isExpensiveArrow = (price) => price >= 6000;
 
 console.log(addShot(4500), addShotArrow(4500));
 console.log(getLabel('카페라떼', 5000), '/', getLabelArrow('카페라떼', 5000));

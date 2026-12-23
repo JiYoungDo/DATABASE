@@ -4,10 +4,25 @@
 // 3. getSecondsLeft(now)는 now부터 다음 날 0시까지 남은 초를 돌려준다.
 
 // TODO: getWeekDay 함수를 작성한다.
+function getWeekDay(year, month, date) {
+    const days = ['일', '월', '화', '수', '목', '금', '토'];
+    const dayIndex = new Date(year, month - 1, date).getDay();
+    return days[dayIndex];
+}
 
 // TODO: getSecondsPassed 함수를 작성한다.
+getSecondsPassed = (now) => {
+    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const secondsPassed = Math.floor((now - startOfDay) / 1000);
+    return secondsPassed;
+};  
 
 // TODO: getSecondsLeft 함수를 작성한다.
+getSecondsLeft = (now) => {
+    const startOfNextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const secondsLeft = Math.floor((startOfNextDay - now) / 1000);
+    return secondsLeft;
+};
 
 
 // 아래 코드는 고치지 않는다.

@@ -4,7 +4,23 @@
 //  - size를 넘기지 않으면 'R', quantity를 넘기지 않으면 1로 계산한다.
 
 // TODO: getPrice 함수를 함수 선언문으로 작성한다.
+function getPrice(basePrice, size, quantity) {
+    if (size === undefined) {
+        size = 'R';
+    }
+    if (quantity === undefined) {
+        quantity = 1;
+    }
 
+    let price = basePrice;
+    if (size === 'S') {
+        price -= 300;
+    } else if (size === 'L') {
+        price += 500;
+    }
+
+    return price * quantity;
+}   
 
 // 아래 코드는 고치지 않는다.
 console.log(getPrice(4500));
