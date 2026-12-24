@@ -11,12 +11,34 @@ const orders = [
 ];
 
 // TODO 1: getUniqueMenus(list)는 주문된 메뉴 이름을 중복 없이, 처음 주문된 순서대로 배열에 담아 돌려준다.
+const getUniqueMenus = (list) => {
+    const uniqueNames = [];
+    for (const order of list) {
+        if (!uniqueNames.includes(order.menuName)) {
+            uniqueNames.push(order.menuName);
+        }
+    }
+    return uniqueNames;
+};
 
 // TODO 2: sumByCategory(list)는 카테고리를 키로, 그 카테고리의 매출 합계를 값으로 가진 Map을 돌려준다.
+const sumByCategory = (list) => {
+    const sales = new Map();
+    for (const order of list) {
+        const currentTotal = sales.get(order.category) || 0;
+        sales.set(order.category, currentTotal + order.price);
+    }
+    return sales;
+};
 
 // TODO 3: rankCategories(sales)는 sumByCategory가 돌려준 Map을 받아
 //         매출이 큰 카테고리부터 이름만 배열에 담아 돌려준다. Map은 바꾸지 않는다.
-
+const rankCategories = (sales) => {
+    return [...sales.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([category]) => category);
+};
+    
 
 // 아래 코드는 고치지 않는다.
 const uniqueMenus = getUniqueMenus(orders);
