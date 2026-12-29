@@ -4,13 +4,23 @@ const json = '[{"orderNo":1,"menuName":"열무김치라떼","price":4500,"quanti
     + '{"orderNo":2,"menuName":"홍어마카롱","price":9000,"quantity":1},'
     + '{"orderNo":3,"menuName":"정어리빙수","price":10000,"quantity":3}]';
 
-// TODO 1: json을 객체 배열 orders로 바꾼다.
+// TODO 1: JSON 문자열을 객체 배열로 바꾼다
+const orders = JSON.parse(json);
 
-// TODO 2: 주문마다 amount(price × quantity) 프로퍼티를 더한 새 배열 withAmount를 만든다.
+// TODO 2: 원본은 그대로 두고 amount를 더한 새 객체를 만든다
+const withAmount = orders.map(order => ({
+    ...order,
+    amount: order.price * order.quantity
+}));
 
-// TODO 3: amount가 15000 이상인 주문만 골라 orderNo와 amount만 담은 객체 배열을 만든다.
-//         그 배열을 들여쓰기 2칸의 JSON 문자열 report로 바꾼다.
-
+// TODO 3: 15000 이상만 고르고, orderNo와 amount만 남긴 뒤 JSON 문자열로 바꾼다
+const report = JSON.stringify(
+    withAmount
+        .filter(order => order.amount >= 15000)
+        .map(order => ({ orderNo: order.orderNo, amount: order.amount })),
+    null,
+    2
+);
 
 // 아래 코드는 고치지 않는다.
 console.log(typeof json, Array.isArray(orders));
